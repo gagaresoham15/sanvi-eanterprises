@@ -52,7 +52,7 @@ export const SupplierDetailsPage: React.FC = () => {
             onClick={() => navigateToCreatePurchase(sup)}
             leftIcon={<Plus className="w-3.5 h-3.5" />}
           >
-            + Create Purchase
+            Create Purchase
           </Button>
 
           <Button

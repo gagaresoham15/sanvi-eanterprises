@@ -4,7 +4,6 @@ import { Button } from '../ui/Button';
 import { StatusBadge } from '../ui/StatusBadge';
 import { useApp } from '../../context/AppContext';
 import { formatCurrency } from '../../utils/cn';
-import { mockBranches } from '../../data/mockData';
 import {
   GitBranch,
   Building2,
@@ -12,13 +11,14 @@ import {
   MapPin,
   Users,
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  Plus
 } from 'lucide-react';
 
 export const BranchesPage: React.FC = () => {
-  const { selectedBranch, setSelectedBranch, setActiveNav } = useApp();
+  const { selectedBranch, setSelectedBranch, setActiveNav, branches, setIsAddBranchModalOpen } = useApp();
 
-  const realBranches = mockBranches.filter((b) => b.id !== 'all');
+  const realBranches = branches.filter((b) => b.id !== 'all');
 
   return (
     <div className="space-y-4 animate-in fade-in duration-200">
@@ -31,14 +31,25 @@ export const BranchesPage: React.FC = () => {
           </p>
         </div>
 
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setSelectedBranch('all')}
-          className="text-xs font-semibold"
-        >
-          View All Branches Consolidated
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => setIsAddBranchModalOpen(true)}
+            leftIcon={<Plus className="w-3.5 h-3.5" />}
+          >
+            Add Branch
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setSelectedBranch('all')}
+            className="text-xs font-semibold"
+          >
+            View All Branches Consolidated
+          </Button>
+        </div>
       </div>
 
       {/* Network Overview Cards */}

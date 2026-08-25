@@ -16,7 +16,6 @@ import { Dropdown } from '../ui/Dropdown';
 import { NotificationsPopover } from './NotificationsPopover';
 import { RoleBadgeSwitcher } from '../auth/RoleBadgeSwitcher';
 import type { BranchId } from '../../types';
-import { mockBranches } from '../../data/mockData';
 
 export const Header: React.FC = () => {
   const { user, isBranchAllowed, logout } = useAuth();
@@ -65,10 +64,11 @@ export const Header: React.FC = () => {
     userProfile,
     setIsProfileModalOpen,
     setIsSearchModalOpen,
+    branches,
   } = useApp();
 
-  const allowedBranchesList = mockBranches.filter((b) => isBranchAllowed(b.id as BranchId));
-  const currentBranch = mockBranches.find((b) => b.id === selectedBranch) || allowedBranchesList[0] || mockBranches[0];
+  const allowedBranchesList = branches.filter((b) => isBranchAllowed(b.id as BranchId));
+  const currentBranch = branches.find((b) => b.id === selectedBranch) || allowedBranchesList[0] || branches[0];
 
   const branchDropdownItems = allowedBranchesList.map((b) => ({
     key: b.id,
@@ -83,99 +83,102 @@ export const Header: React.FC = () => {
   }));
 
   // Dynamic Page Title & Breadcrumb calculation
-  let pageTitle = activeNav === 'Dashboard' ? 'Business Dashboard' : `${activeNav}`;
-  let breadcrumbLevel2 = activeNav === 'Dashboard' ? 'Dashboard' : activeNav;
+  let pageTitle: string = activeNav;
+  let breadcrumbLevel2: string = activeNav;
   let breadcrumbLevel3: string | null = null;
 
-  if (activeNav === 'Branches') {
-    pageTitle = 'Branches Overview';
+  if (activeNav === 'Dashboard') {
+    pageTitle = 'Dashboard';
+    breadcrumbLevel2 = 'Dashboard';
+  } else if (activeNav === 'Branches') {
+    pageTitle = 'Branches';
     breadcrumbLevel3 = 'Branch Network';
   } else if (activeNav === 'Sales & Billing') {
     if (salesSubView === 'list') {
-      pageTitle = 'Sales List';
+      pageTitle = 'Sales';
       breadcrumbLevel3 = 'Sales List';
     } else if (salesSubView === 'create') {
-      pageTitle = 'Create New Sale';
+      pageTitle = 'New Sale';
       breadcrumbLevel3 = 'Create New Sale';
     } else if (salesSubView === 'invoice') {
-      pageTitle = `Invoice / ${selectedInvoice?.invoiceNumber || 'INV10045'}`;
+      pageTitle = `${selectedInvoice?.invoiceNumber || 'Invoice'}`;
       breadcrumbLevel3 = `Invoice ${selectedInvoice?.invoiceNumber || 'INV10045'}`;
     }
   } else if (activeNav === 'Customers') {
     if (customersSubView === 'list') {
-      pageTitle = 'Customers Directory';
+      pageTitle = 'Customers';
       breadcrumbLevel3 = 'Customers List';
     } else if (customersSubView === 'details') {
-      pageTitle = `Customer Details - ${selectedCustomer?.name || 'Customer'}`;
+      pageTitle = `${selectedCustomer?.name || 'Customer'}`;
       breadcrumbLevel3 = `Customer Details`;
     }
   } else if (activeNav === 'Services') {
     if (servicesSubView === 'dashboard') {
-      pageTitle = 'Services Dashboard';
+      pageTitle = 'Services';
       breadcrumbLevel3 = 'Dashboard';
     } else if (servicesSubView === 'new-request') {
-      pageTitle = 'New Service Request';
+      pageTitle = 'New Request';
       breadcrumbLevel3 = 'New Request';
     } else if (servicesSubView === 'details') {
-      pageTitle = `Service Details - ${selectedServiceJob?.id || 'SRV10035'}`;
+      pageTitle = `${selectedServiceJob?.id || 'Service'}`;
       breadcrumbLevel3 = `Service Details`;
     }
   } else if (activeNav === 'Employees') {
     if (employeesSubView === 'list') {
-      pageTitle = 'Employees Directory';
+      pageTitle = 'Employees';
       breadcrumbLevel3 = 'Staff List';
     } else if (employeesSubView === 'details') {
-      pageTitle = `Employee Profile - ${selectedEmployee?.name || 'Employee'}`;
+      pageTitle = `${selectedEmployee?.name || 'Employee'}`;
       breadcrumbLevel3 = `Employee Details`;
     }
   } else if (activeNav === 'Technicians') {
     if (techniciansSubView === 'list') {
-      pageTitle = 'Technicians Directory';
+      pageTitle = 'Technicians';
       breadcrumbLevel3 = 'Technicians List';
     } else if (techniciansSubView === 'details') {
-      pageTitle = `Technician Details - ${selectedTechnician?.name || 'Technician'}`;
+      pageTitle = `${selectedTechnician?.name || 'Technician'}`;
       breadcrumbLevel3 = `Technician Details`;
     }
   } else if (activeNav === 'Products') {
-    pageTitle = 'Products Catalog';
+    pageTitle = 'Products';
     breadcrumbLevel3 = 'Product List';
   } else if (activeNav === 'Stock') {
     if (stockSubView === 'overview') {
-      pageTitle = 'Stock Overview';
+      pageTitle = 'Stock';
       breadcrumbLevel3 = 'Overview';
     } else if (stockSubView === 'movement') {
-      pageTitle = 'Stock Movement Ledger';
+      pageTitle = 'Movement';
       breadcrumbLevel3 = 'Stock Movement';
     } else if (stockSubView === 'transfer') {
-      pageTitle = 'Branch Stock Transfer';
+      pageTitle = 'Transfer';
       breadcrumbLevel3 = 'Stock Transfer';
     }
   } else if (activeNav === 'Spare Parts') {
     if (sparePartsSubView === 'list') {
-      pageTitle = 'Spare Parts Inventory';
+      pageTitle = 'Spare Parts';
       breadcrumbLevel3 = 'Parts List';
     } else if (sparePartsSubView === 'usage') {
-      pageTitle = 'Spare Parts Usage Log';
+      pageTitle = 'Usage Log';
       breadcrumbLevel3 = 'Usage History';
     }
   } else if (activeNav === 'Purchases') {
     if (purchasesSubView === 'list') {
-      pageTitle = 'Purchase Invoices';
+      pageTitle = 'Purchases';
       breadcrumbLevel3 = 'Purchase List';
     } else if (purchasesSubView === 'create') {
-      pageTitle = 'Create Purchase';
+      pageTitle = 'New Purchase';
       breadcrumbLevel3 = 'Create Purchase';
     }
   } else if (activeNav === 'Suppliers') {
     if (suppliersSubView === 'list') {
-      pageTitle = 'Suppliers Directory';
+      pageTitle = 'Suppliers';
       breadcrumbLevel3 = 'Suppliers List';
     } else if (suppliersSubView === 'details') {
-      pageTitle = `Supplier Details - ${selectedSupplier?.name || 'Supplier'}`;
+      pageTitle = `${selectedSupplier?.name || 'Supplier'}`;
       breadcrumbLevel3 = `Supplier Details`;
     }
   } else if (activeNav === 'Expenses') {
-    pageTitle = 'Expense Ledger';
+    pageTitle = 'Expenses';
     breadcrumbLevel3 = 'Expense List';
   } else if (activeNav === 'Payments') {
     if (paymentsSubView === 'customer') {
@@ -190,56 +193,56 @@ export const Header: React.FC = () => {
     }
   } else if (activeNav === 'Reports') {
     if (reportsSubView === 'financial-dashboard') {
-      pageTitle = 'Financial Dashboard';
+      pageTitle = 'Financials';
       breadcrumbLevel3 = 'Financials';
     } else if (reportsSubView === 'detail') {
       const activeRep = reportConfigs.find((r) => r.id === activeReportId);
-      pageTitle = activeRep?.title || 'Report Analytics';
+      pageTitle = activeRep?.title || 'Report';
       breadcrumbLevel3 = activeRep?.title || 'Report';
     } else {
-      pageTitle = 'Reports & Analytics Hub';
+      pageTitle = 'Reports';
       breadcrumbLevel3 = 'Report Categories';
     }
   } else if (activeNav === 'Settings') {
     if (settingsSubView === 'business') {
-      pageTitle = 'Business Profile Settings';
+      pageTitle = 'Business Profile';
       breadcrumbLevel3 = 'Business Identity';
     } else if (settingsSubView === 'branches') {
-      pageTitle = 'Branch Configurations';
+      pageTitle = 'Branches Setup';
       breadcrumbLevel3 = 'Branch Setup';
     } else if (settingsSubView === 'users') {
       pageTitle = 'User Management';
       breadcrumbLevel3 = 'Users';
     } else if (settingsSubView === 'roles') {
-      pageTitle = 'Role Permissions Matrix';
+      pageTitle = 'Roles Matrix';
       breadcrumbLevel3 = 'Roles & Permissions';
     } else if (settingsSubView === 'activity') {
-      pageTitle = 'System Activity Audit Log';
+      pageTitle = 'Audit Log';
       breadcrumbLevel3 = 'Activity Log';
     } else {
-      pageTitle = 'System & Invoice Preferences';
+      pageTitle = 'Settings';
       breadcrumbLevel3 = 'System Preferences';
     }
   }
 
   return (
-    <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between shadow-xs print:hidden">
+    <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200/80 px-2.5 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-4 shadow-xs print:hidden">
       {/* Left: Hamburger & Page Title + Breadcrumbs */}
-      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+      <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-shrink-0">
         <button
           type="button"
           onClick={() => setIsMobileDrawerOpen(true)}
-          className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus:outline-none"
+          className="md:hidden p-1.5 -ml-1 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus:outline-none flex-shrink-0"
           aria-label="Open mobile menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
         <div className="min-w-0">
-          <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate leading-none">
+          <h1 className="text-xs sm:text-base md:text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap leading-none">
             {pageTitle}
           </h1>
-          <nav className="flex items-center gap-1.5 text-xs text-slate-400 mt-1" aria-label="Breadcrumb">
+          <nav className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 mt-0.5" aria-label="Breadcrumb">
             <button
               type="button"
               onClick={() => setActiveNav('Dashboard')}
@@ -297,55 +300,63 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Right: Search, Branch Selector, Notifications, User Avatar */}
-      <div className="flex items-center gap-2 sm:gap-3.5">
-        {/* Global Search Bar */}
+      {/* Right: Search, Branch Selector, Notifications, Role Badge, User Avatar */}
+      <div className="flex items-center gap-1 sm:gap-2.5 flex-shrink-0">
+        {/* Global Search Bar (Desktop) */}
         <div
           onClick={() => setIsSearchModalOpen(true)}
-          className="hidden md:flex items-center gap-2 bg-slate-100/80 hover:bg-slate-100 text-slate-400 hover:text-slate-600 px-3 py-1.5 rounded-lg border border-slate-200/80 w-52 lg:w-64 cursor-pointer transition-all text-xs"
+          className="hidden md:flex items-center gap-2 bg-slate-100/80 hover:bg-slate-100 text-slate-400 hover:text-slate-600 px-3 py-1.5 rounded-lg border border-slate-200/80 w-48 lg:w-64 cursor-pointer transition-all text-xs flex-shrink-0"
         >
-          <Search className="w-3.5 h-3.5" />
+          <Search className="w-3.5 h-3.5 flex-shrink-0" />
           <span className="truncate">Search anything...</span>
           <kbd className="ml-auto hidden lg:inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium bg-white text-slate-500 rounded border border-slate-200 shadow-2xs">
             ⌘K
           </kbd>
         </div>
 
-        {/* Mobile Search Icon */}
+        {/* Mobile Search Icon Button */}
         <button
           type="button"
           onClick={() => setIsSearchModalOpen(true)}
-          className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+          className="md:hidden p-1.5 sm:p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors flex-shrink-0"
           title="Search"
+          aria-label="Search"
         >
           <Search className="w-4 h-4" />
         </button>
 
         {/* Branch Selector Dropdown */}
-        <Dropdown
-          trigger={
-            <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition-colors">
-              <Building2 className="w-3.5 h-3.5 text-brand-600 hidden sm:inline-block" />
-              <span className="max-w-[80px] sm:max-w-[120px] truncate">{currentBranch.name}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-            </div>
-          }
-          items={branchDropdownItems}
-          align="right"
-          menuWidth="w-64"
-        />
+        {allowedBranchesList.length > 1 ? (
+          <Dropdown
+            trigger={
+              <div className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition-colors flex-shrink-0">
+                <Building2 className="w-3.5 h-3.5 text-brand-600 hidden sm:inline-block flex-shrink-0" />
+                <span className="max-w-[55px] sm:max-w-[120px] truncate">{currentBranch.name}</span>
+                <ChevronDown className="w-3 h-3 text-slate-400 flex-shrink-0" />
+              </div>
+            }
+            items={branchDropdownItems}
+            align="right"
+            menuWidth="w-64"
+          />
+        ) : (
+          <div className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 flex-shrink-0">
+            <Building2 className="w-3.5 h-3.5 text-brand-600 hidden sm:inline-block flex-shrink-0" />
+            <span className="max-w-[55px] sm:max-w-[120px] truncate">{currentBranch.name}</span>
+          </div>
+        )}
 
         {/* Notifications Icon with Badge */}
-        <div className="relative">
+        <div className="relative flex-shrink-0">
           <button
             type="button"
             onClick={() => setIsNotificationsOpen((prev) => !prev)}
-            className="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            className="relative p-1.5 sm:p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors flex-shrink-0"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
             {unreadNotificationsCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse" />
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse" />
             )}
           </button>
 
@@ -359,11 +370,11 @@ export const Header: React.FC = () => {
         {/* User Profile Dropdown */}
         <Dropdown
           trigger={
-            <div className="flex items-center gap-2 sm:gap-2.5 pl-1.5 sm:pl-2 py-1 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 pl-1 sm:pl-2 py-1 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer flex-shrink-0">
               <img
                 src={user?.avatarUrl || userProfile.avatarUrl}
                 alt={user?.name || userProfile.name}
-                className="w-8 h-8 rounded-full object-cover border border-slate-200 shadow-2xs"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-slate-200 shadow-2xs flex-shrink-0"
               />
               <div className="hidden lg:block text-left">
                 <p className="text-xs font-bold text-slate-800 leading-tight truncate">

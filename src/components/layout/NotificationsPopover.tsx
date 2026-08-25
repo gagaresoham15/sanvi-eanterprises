@@ -66,7 +66,7 @@ export const NotificationsPopover: React.FC = () => {
   return (
     <div
       ref={popoverRef}
-      className="absolute right-0 sm:right-4 top-14 w-80 sm:w-96 bg-white rounded-2xl shadow-popover border border-slate-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+      className="absolute right-0 top-full mt-2 w-80 sm:w-96 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-popover border border-slate-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-100 bg-slate-50/50">

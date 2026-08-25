@@ -200,7 +200,7 @@ export const PaymentsPage: React.FC = () => {
             onClick={() => setIsRecordPaymentModalOpen(true)}
             leftIcon={<Plus className="w-3.5 h-3.5" />}
           >
-            + Record Payment
+            Record Payment
           </Button>
 
           <Button

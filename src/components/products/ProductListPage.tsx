@@ -227,7 +227,7 @@ export const ProductListPage: React.FC = () => {
             onClick={() => setIsAddProductModalOpen(true)}
             leftIcon={<Plus className="w-3.5 h-3.5" />}
           >
-            + Add Product
+            Add Product
           </Button>
 
           <Button

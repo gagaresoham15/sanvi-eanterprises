@@ -21,6 +21,7 @@ import {
   X
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
 import type { NavigationItem } from '../../types';
 import { cn } from '../../utils/cn';
 
@@ -44,6 +45,7 @@ const NAV_ITEMS: { name: NavigationItem; icon: React.ElementType }[] = [
 ];
 
 export const MobileDrawer: React.FC = () => {
+  const { logout, isNavAllowed } = useAuth();
   const {
     isMobileDrawerOpen,
     setIsMobileDrawerOpen,
@@ -54,6 +56,8 @@ export const MobileDrawer: React.FC = () => {
   } = useApp();
 
   if (!isMobileDrawerOpen) return null;
+
+  const visibleNavItems = NAV_ITEMS.filter((item) => isNavAllowed(item.name));
 
   return (
     <div className="fixed inset-0 z-50 md:hidden overflow-hidden">
@@ -86,7 +90,7 @@ export const MobileDrawer: React.FC = () => {
 
         {/* Nav Links */}
         <div className="flex-1 overflow-y-auto py-3 px-3 space-y-1 sidebar-scrollbar">
-          {NAV_ITEMS.map((item) => {
+          {visibleNavItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeNav === item.name;
 
@@ -140,10 +144,10 @@ export const MobileDrawer: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              setIsProfileModalOpen(true);
               setIsMobileDrawerOpen(false);
+              logout();
             }}
-            className="w-full mt-2 flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-slate-400 hover:text-rose-400 hover:bg-navy-800 rounded-lg transition-colors"
+            className="w-full mt-2 flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-slate-400 hover:text-rose-400 hover:bg-navy-800 rounded-lg transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Logout</span>

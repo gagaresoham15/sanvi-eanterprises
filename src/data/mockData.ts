@@ -2359,7 +2359,7 @@ export const mockSystemUsers: SystemUser[] = [
 export const mockRolePermissions: RolePermission[] = [
   {
     roleName: 'Super Admin',
-    description: 'Full access to all system modules, configurations and audit logs',
+    description: 'Full access to all system modules, configurations, user management, and audit logs',
     permissions: {
       dashboard: true,
       sales: true,
@@ -2370,8 +2370,8 @@ export const mockRolePermissions: RolePermission[] = [
     },
   },
   {
-    roleName: 'Manager',
-    description: 'Manage branch operations, billing, inventory and team performance',
+    roleName: 'Admin',
+    description: 'Full operational access across branches, sales, services, stock, employees, and reports',
     permissions: {
       dashboard: true,
       sales: true,
@@ -2382,22 +2382,34 @@ export const mockRolePermissions: RolePermission[] = [
     },
   },
   {
-    roleName: 'Sales Executive',
-    description: 'Sales and customer related POS billing and enquiry access',
+    roleName: 'Branch Manager',
+    description: 'Manage assigned branch operations, customers, sales, services, technicians, stock & reports',
+    permissions: {
+      dashboard: true,
+      sales: true,
+      services: true,
+      stock: true,
+      reports: true,
+      settings: false,
+    },
+  },
+  {
+    roleName: 'Accountant',
+    description: 'Financial ledger, payment reconciliation, expenses, purchases, sales, and P&L reports',
     permissions: {
       dashboard: true,
       sales: true,
       services: false,
-      stock: true,
-      reports: false,
+      stock: false,
+      reports: true,
       settings: false,
     },
   },
   {
     roleName: 'Technician',
-    description: 'Service tickets, problem diagnosing and spare parts usage logs',
+    description: 'Assigned service tickets, repair diagnosing, spare parts used, notes, and payment status',
     permissions: {
-      dashboard: false,
+      dashboard: true,
       sales: false,
       services: true,
       stock: false,
@@ -2406,14 +2418,14 @@ export const mockRolePermissions: RolePermission[] = [
     },
   },
   {
-    roleName: 'Accountant',
-    description: 'Financial ledger, payment reconciliation, expenses and tax reports',
+    roleName: 'Sales Executive',
+    description: 'Create sales, POS billing, customer records, invoices, and customer payments',
     permissions: {
       dashboard: true,
       sales: true,
-      services: true,
+      services: false,
       stock: false,
-      reports: true,
+      reports: false,
       settings: false,
     },
   },

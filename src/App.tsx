@@ -38,10 +38,11 @@ import { AddExpenseModal } from './components/expenses/AddExpenseModal';
 import { RecordPaymentModal } from './components/payments/RecordPaymentModal';
 import { AddUserModal } from './components/settings/AddUserModal';
 import { ProfitLossStatementModal } from './components/financial/ProfitLossStatementModal';
+import { AddBranchModal } from './components/branches/AddBranchModal';
 
 const AppContent: React.FC = () => {
   const { isAuthenticated, user, isNavAllowed } = useAuth();
-  const { activeNav, setSelectedBranch } = useApp();
+  const { activeNav, setActiveNav, setSelectedBranch } = useApp();
 
   // Keep branch scope in sync with role defaults
   useEffect(() => {
@@ -49,6 +50,13 @@ const AppContent: React.FC = () => {
       setSelectedBranch(user.branchId);
     }
   }, [user, setSelectedBranch]);
+
+  // Keep active nav in sync if current route is not permitted for the active role
+  useEffect(() => {
+    if (user && !user.allowedNavs.includes(activeNav)) {
+      setActiveNav(user.defaultNav || 'Dashboard');
+    }
+  }, [user, activeNav, setActiveNav]);
 
   // If not authenticated, render Login Page
   if (!isAuthenticated) {
@@ -124,6 +132,7 @@ const AppContent: React.FC = () => {
       <RecordPaymentModal />
       <AddUserModal />
       <ProfitLossStatementModal />
+      <AddBranchModal />
     </AppLayout>
   );
 };

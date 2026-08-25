@@ -43,99 +43,130 @@ interface NavItemConfig {
   subItems?: { label: string; view: string }[];
 }
 
-const NAV_ITEMS: NavItemConfig[] = [
-  { name: 'Dashboard', icon: LayoutDashboard },
-  { name: 'Branches', icon: GitBranch },
-  {
-    name: 'Sales & Billing',
-    icon: ReceiptText,
-    subItems: [
-      { label: 'Sales List', view: 'list' },
-      { label: 'Create Sale', view: 'create' },
-      { label: 'Invoices', view: 'invoice' },
-    ],
-  },
-  { name: 'Customers', icon: Users },
-  {
-    name: 'Services',
-    icon: Wrench,
-    subItems: [
-      { label: 'Services Dashboard', view: 'dashboard' },
-      { label: 'New Service Request', view: 'new-request' },
-    ],
-  },
-  { name: 'Employees', icon: UserCheck },
-  { name: 'Technicians', icon: HardHat },
-  {
-    name: 'Products',
-    icon: Cpu,
-    subItems: [
-      { label: 'Product List', view: 'list' },
-      { label: 'Add Product', view: 'add' },
-    ],
-  },
-  {
-    name: 'Stock',
-    icon: Package,
-    subItems: [
-      { label: 'Stock Overview', view: 'overview' },
-      { label: 'Stock Movement', view: 'movement' },
-      { label: 'Stock Transfer', view: 'transfer' },
-    ],
-  },
-  {
-    name: 'Spare Parts',
-    icon: ToolIcon,
-    subItems: [
-      { label: 'Spare Parts List', view: 'list' },
-      { label: 'Usage History', view: 'usage' },
-    ],
-  },
-  {
-    name: 'Purchases',
-    icon: ShoppingCart,
-    subItems: [
-      { label: 'Purchase List', view: 'list' },
-      { label: 'Create Purchase', view: 'create' },
-    ],
-  },
-  { name: 'Suppliers', icon: Truck },
-  {
-    name: 'Expenses',
-    icon: TrendingDown,
-    subItems: [
-      { label: 'Expense List', view: 'list' },
-      { label: 'Add Expense', view: 'add' },
-    ],
-  },
-  {
-    name: 'Payments',
-    icon: CreditCard,
-    subItems: [
-      { label: 'Customer Payments', view: 'customer' },
-      { label: 'Supplier Payments', view: 'supplier' },
-      { label: 'Service Payments', view: 'service' },
-    ],
-  },
-  {
-    name: 'Reports',
-    icon: FileBarChart2,
-    subItems: [
-      { label: 'Reports Hub', view: 'hub' },
-      { label: 'Financial Dashboard', view: 'financial-dashboard' },
-    ],
-  },
-  {
-    name: 'Settings',
-    icon: SettingsIcon,
-    subItems: [
-      { label: 'Business Profile', view: 'business' },
-      { label: 'Branch Setup', view: 'branches' },
-      { label: 'Users & Roles', view: 'users' },
-      { label: 'System Preferences', view: 'system' },
-    ],
-  },
-];
+const getNavItemsForUser = (user: any): NavItemConfig[] => {
+  const isTechnician = user?.role === 'Technician';
+  const isSalesExec = user?.role === 'Sales Executive';
+  const isAccountant = user?.role === 'Accountant';
+  const isBranchManager = user?.role === 'Branch Manager';
+
+  return [
+    { name: 'Dashboard', icon: LayoutDashboard },
+    { name: 'Branches', icon: GitBranch },
+    {
+      name: 'Sales & Billing',
+      icon: ReceiptText,
+      subItems: isAccountant
+        ? [
+            { label: 'Sales List', view: 'list' },
+            { label: 'Invoices', view: 'invoice' },
+          ]
+        : [
+            { label: 'Sales List', view: 'list' },
+            { label: 'Create Sale', view: 'create' },
+            { label: 'Invoices', view: 'invoice' },
+          ],
+    },
+    { name: 'Customers', icon: Users },
+    {
+      name: 'Services',
+      icon: Wrench,
+      subItems: isTechnician
+        ? [
+            { label: 'My Services', view: 'dashboard' },
+            { label: 'Assigned Services', view: 'dashboard' },
+          ]
+        : [
+            { label: 'Services Dashboard', view: 'dashboard' },
+            { label: 'New Service Request', view: 'new-request' },
+          ],
+    },
+    { name: 'Employees', icon: UserCheck },
+    { name: 'Technicians', icon: HardHat },
+    {
+      name: 'Products',
+      icon: Cpu,
+      subItems: [
+        { label: 'Product List', view: 'list' },
+        { label: 'Add Product', view: 'add' },
+      ],
+    },
+    {
+      name: 'Stock',
+      icon: Package,
+      subItems: [
+        { label: 'Stock Overview', view: 'overview' },
+        { label: 'Stock Movement', view: 'movement' },
+        { label: 'Stock Transfer', view: 'transfer' },
+      ],
+    },
+    {
+      name: 'Spare Parts',
+      icon: ToolIcon,
+      subItems: isTechnician
+        ? [
+            { label: 'Spare Parts Used', view: 'usage' },
+          ]
+        : [
+            { label: 'Spare Parts List', view: 'list' },
+            { label: 'Usage History', view: 'usage' },
+          ],
+    },
+    {
+      name: 'Purchases',
+      icon: ShoppingCart,
+      subItems: [
+        { label: 'Purchase List', view: 'list' },
+        { label: 'Create Purchase', view: 'create' },
+      ],
+    },
+    { name: 'Suppliers', icon: Truck },
+    {
+      name: 'Expenses',
+      icon: TrendingDown,
+      subItems: [
+        { label: 'Expense List', view: 'list' },
+        { label: 'Add Expense', view: 'add' },
+      ],
+    },
+    {
+      name: 'Payments',
+      icon: CreditCard,
+      subItems: isSalesExec
+        ? [
+            { label: 'Customer Payments', view: 'customer' },
+          ]
+        : [
+            { label: 'Customer Payments', view: 'customer' },
+            { label: 'Supplier Payments', view: 'supplier' },
+            { label: 'Service Payments', view: 'service' },
+          ],
+    },
+    {
+      name: 'Reports',
+      icon: FileBarChart2,
+      subItems: isBranchManager
+        ? [
+            { label: 'Branch Reports Hub', view: 'hub' },
+            { label: 'Branch Financials', view: 'financial-dashboard' },
+          ]
+        : [
+            { label: 'Reports Hub', view: 'hub' },
+            { label: 'Financial & Profit/Loss', view: 'financial-dashboard' },
+          ],
+    },
+    {
+      name: 'Settings',
+      icon: SettingsIcon,
+      subItems: [
+        { label: 'Business Profile', view: 'business' },
+        { label: 'Branch Setup', view: 'branches' },
+        { label: 'Users & Roles', view: 'users' },
+        { label: 'Role Permissions', view: 'roles' },
+        { label: 'System Preferences', view: 'system' },
+      ],
+    },
+  ];
+};
 
 export const Sidebar: React.FC = () => {
   const { user, logout, isNavAllowed } = useAuth();
@@ -168,7 +199,8 @@ export const Sidebar: React.FC = () => {
     setIsAddExpenseModalOpen,
   } = useApp();
 
-  const visibleNavItems = NAV_ITEMS.filter((item) => isNavAllowed(item.name));
+  const navItems = getNavItemsForUser(user);
+  const visibleNavItems = navItems.filter((item) => isNavAllowed(item.name));
 
   const handleSubItemClick = (item: NavItemConfig, sub: { label: string; view: string }) => {
     if (item.name === 'Sales & Billing') {

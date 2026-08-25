@@ -182,7 +182,7 @@ export const SparePartsListPage: React.FC = () => {
             onClick={() => setIsAddSparePartInventoryModalOpen(true)}
             leftIcon={<Plus className="w-3.5 h-3.5" />}
           >
-            + Add Part
+            Add Part
           </Button>
 
           <Button

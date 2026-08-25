@@ -162,7 +162,7 @@ export const SupplierListPage: React.FC = () => {
           onClick={() => setIsAddSupplierModalOpen(true)}
           leftIcon={<Plus className="w-3.5 h-3.5" />}
         >
-          + Add Supplier
+          Add Supplier
         </Button>
       </div>
 

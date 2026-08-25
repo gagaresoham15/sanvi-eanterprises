@@ -291,7 +291,7 @@ export const ServiceDetailsPage: React.FC = () => {
               leftIcon={<Plus className="w-3.5 h-3.5 text-brand-600" />}
               className="h-7 text-xs border-brand-200 text-brand-700 hover:bg-blue-50 font-semibold"
             >
-              + Add Spare Part
+              Add Spare Part
             </Button>
           </div>
 
@@ -309,7 +309,7 @@ export const ServiceDetailsPage: React.FC = () => {
                 {job.spareParts.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="py-8 text-center text-slate-400 text-xs">
-                      No spare parts used yet. Click &ldquo;+ Add Spare Part&rdquo; to attach parts.
+                      No spare parts used yet. Click &ldquo;Add Spare Part&rdquo; to attach parts.
                     </td>
                   </tr>
                 ) : (

@@ -1,9 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import { Search, Receipt, Wrench, Package, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
 import { formatCurrency } from '../../utils/cn';
 
 export const GlobalSearchModal: React.FC = () => {
+  const { isNavAllowed } = useAuth();
   const {
     isSearchModalOpen,
     setIsSearchModalOpen,
@@ -24,34 +26,42 @@ export const GlobalSearchModal: React.FC = () => {
     const q = query.toLowerCase();
 
     return {
-      invoices: invoices.filter(
-        (inv) =>
-          inv.customerName.toLowerCase().includes(q) ||
-          inv.invoiceNumber.toLowerCase().includes(q) ||
-          inv.customerMobile.includes(q)
-      ),
-      customers: customers.filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.mobile.includes(q) ||
-          c.email.toLowerCase().includes(q) ||
-          c.city.toLowerCase().includes(q)
-      ),
-      services: services.filter(
-        (s) =>
-          s.id.toLowerCase().includes(q) ||
-          s.customerName.toLowerCase().includes(q) ||
-          s.appliance.toLowerCase().includes(q) ||
-          s.technician.toLowerCase().includes(q)
-      ),
-      stock: stockItems.filter(
-        (stk) =>
-          stk.productName.toLowerCase().includes(q) ||
-          stk.category.toLowerCase().includes(q) ||
-          stk.supplier.toLowerCase().includes(q)
-      ),
+      invoices: isNavAllowed('Sales & Billing')
+        ? invoices.filter(
+            (inv) =>
+              inv.customerName.toLowerCase().includes(q) ||
+              inv.invoiceNumber.toLowerCase().includes(q) ||
+              inv.customerMobile.includes(q)
+          )
+        : [],
+      customers: isNavAllowed('Customers')
+        ? customers.filter(
+            (c) =>
+              c.name.toLowerCase().includes(q) ||
+              c.mobile.includes(q) ||
+              c.email.toLowerCase().includes(q) ||
+              c.city.toLowerCase().includes(q)
+          )
+        : [],
+      services: isNavAllowed('Services')
+        ? services.filter(
+            (s) =>
+              s.id.toLowerCase().includes(q) ||
+              s.customerName.toLowerCase().includes(q) ||
+              s.appliance.toLowerCase().includes(q) ||
+              s.technician.toLowerCase().includes(q)
+          )
+        : [],
+      stock: isNavAllowed('Stock')
+        ? stockItems.filter(
+            (stk) =>
+              stk.productName.toLowerCase().includes(q) ||
+              stk.category.toLowerCase().includes(q) ||
+              stk.supplier.toLowerCase().includes(q)
+          )
+        : [],
     };
-  }, [query, invoices, customers, services, stockItems]);
+  }, [query, invoices, customers, services, stockItems, isNavAllowed]);
 
   if (!isSearchModalOpen) return null;
 

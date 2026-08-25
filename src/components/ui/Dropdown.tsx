@@ -50,7 +50,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
       {isOpen && (
         <div
           className={cn(
-            'absolute mt-2 bg-white rounded-xl shadow-popover border border-slate-100 py-1.5 z-40 animate-in fade-in zoom-in-95 duration-100',
+            'absolute mt-2 bg-white rounded-xl shadow-popover border border-slate-100 py-1.5 z-40 animate-in fade-in zoom-in-95 duration-100 max-w-[calc(100vw-1.5rem)]',
             align === 'right' ? 'right-0' : 'left-0',
             menuWidth
           )}

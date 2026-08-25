@@ -1,4 +1,4 @@
-export type BranchId = 'all' | 'branch-1' | 'branch-2';
+export type BranchId = 'all' | 'branch-1' | 'branch-2' | string;
 
 export type UserRole =
   | 'Super Admin'

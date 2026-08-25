@@ -164,7 +164,7 @@ export const ExpenseListPage: React.FC = () => {
             onClick={() => setIsAddExpenseModalOpen(true)}
             leftIcon={<Plus className="w-3.5 h-3.5" />}
           >
-            + Add Expense
+            Add Expense
           </Button>
 
           <Button

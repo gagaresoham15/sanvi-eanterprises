@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import type {
+  Branch,
   BranchId,
   NavigationItem,
   NotificationItem,
@@ -45,6 +46,7 @@ import type {
   DashboardViewMode
 } from '../types';
 import {
+  mockBranches,
   mockNotifications,
   mockUserProfile,
   mockPendingPayments,
@@ -199,6 +201,12 @@ interface AppContextType {
   setIsAddUserModalOpen: (open: boolean) => void;
   isProfitLossModalOpen: boolean;
   setIsProfitLossModalOpen: (open: boolean) => void;
+  isAddBranchModalOpen: boolean;
+  setIsAddBranchModalOpen: (open: boolean) => void;
+  
+  // Branches
+  branches: Branch[];
+  addBranch: (newBranch: Omit<Branch, 'id'>) => void;
   
   selectedPayment: PendingPayment | null;
   setSelectedPayment: (payment: PendingPayment | null) => void;
@@ -336,6 +344,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isRecordPaymentModalOpen, setIsRecordPaymentModalOpen] = useState<boolean>(false);
   const [isAddUserModalOpen, setIsAddUserModalOpen] = useState<boolean>(false);
   const [isProfitLossModalOpen, setIsProfitLossModalOpen] = useState<boolean>(false);
+  const [isAddBranchModalOpen, setIsAddBranchModalOpen] = useState<boolean>(false);
+  const [branches, setBranches] = useState<Branch[]>(mockBranches);
 
   const [selectedPayment, setSelectedPayment] = useState<PendingPayment | null>(null);
   const [selectedService, setSelectedService] = useState<PendingService | null>(null);
@@ -1045,6 +1055,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsAddUserModalOpen(false);
   };
 
+  const addBranch = (newBranchData: Omit<Branch, 'id'>) => {
+    const realBranchesCount = branches.filter((b) => b.id !== 'all').length;
+    const newId: BranchId = `branch-${realBranchesCount + 1}`;
+    const newBranch: Branch = {
+      ...newBranchData,
+      id: newId,
+      totalRevenue: newBranchData.totalRevenue || 0,
+      staffCount: newBranchData.staffCount || 1,
+    };
+    setBranches((prev) => [...prev, newBranch]);
+    showToast('Branch Added', `${newBranch.name} has been added to the branch network.`, 'success');
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -1210,6 +1233,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         reportConfigs,
         dashboardViewMode,
         setDashboardViewMode,
+        branches,
+        addBranch,
+        isAddBranchModalOpen,
+        setIsAddBranchModalOpen,
       }}
     >
       {children}

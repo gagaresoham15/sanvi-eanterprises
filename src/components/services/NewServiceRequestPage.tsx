@@ -170,7 +170,7 @@ export const NewServiceRequestPage: React.FC = () => {
               leftIcon={<UserPlus className="w-3.5 h-3.5 text-brand-600" />}
               className="h-8 text-xs border-brand-200 text-brand-700 bg-blue-50/50 hover:bg-blue-50 font-semibold self-start sm:self-auto"
             >
-              + Add New Customer
+              Add New Customer
             </Button>
           </div>
 

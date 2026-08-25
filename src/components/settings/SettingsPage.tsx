@@ -28,6 +28,8 @@ export const SettingsPage: React.FC = () => {
     rolePermissions,
     activityLogs,
     setIsAddUserModalOpen,
+    branches,
+    setIsAddBranchModalOpen,
   } = useApp();
 
   const { showToast } = useToast();
@@ -186,50 +188,48 @@ export const SettingsPage: React.FC = () => {
 
       {/* Tab 2: Branch Setup */}
       {settingsSubView === 'branches' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card className="p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-600 flex items-center justify-center font-bold text-xs">
-                  B1
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 text-sm">Branch 1 - Mumbai Main</h4>
-                  <span className="text-[10px] text-slate-400 font-mono">CODE: BR-MUM-01</span>
-                </div>
-              </div>
-              <StatusBadge status="Active" size="sm" />
+        <div className="space-y-4">
+          <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-card">
+            <div>
+              <h3 className="font-bold text-slate-900 text-sm sm:text-base">Branch Configurations</h3>
+              <p className="text-xs text-slate-500">Configure physical branch locations, branch managers and contact details</p>
             </div>
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={() => setIsAddBranchModalOpen(true)}
+              leftIcon={<Plus className="w-3.5 h-3.5" />}
+            >
+              Add Branch
+            </Button>
+          </div>
 
-            <div className="space-y-2 text-xs text-slate-600">
-              <p><strong>Manager:</strong> Rahul Jadhav</p>
-              <p><strong>Phone:</strong> +91 22 4589 1201</p>
-              <p><strong>Address:</strong> Plot 45, Senapati Bapat Marg, Dadar West, Mumbai - 400028</p>
-              <p><strong>Active Staff:</strong> 9 Technicians & Sales Executives</p>
-            </div>
-          </Card>
-
-          <Card className="p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-xs">
-                  B2
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {branches.filter((b) => b.id !== 'all').map((b, idx) => (
+              <Card key={b.id} className="p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5">
+                    <div className={`w-8 h-8 rounded-lg ${idx % 2 === 0 ? 'bg-blue-50 text-brand-600' : 'bg-purple-50 text-purple-600'} flex items-center justify-center font-bold text-xs`}>
+                      B{idx + 1}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-sm">{b.name}</h4>
+                      <span className="text-[10px] text-slate-400 font-mono">CODE: BR-0{idx + 1}</span>
+                    </div>
+                  </div>
+                  <StatusBadge status="Active" size="sm" />
                 </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 text-sm">Branch 2 - Pune East</h4>
-                  <span className="text-[10px] text-slate-400 font-mono">CODE: BR-PUN-02</span>
-                </div>
-              </div>
-              <StatusBadge status="Active" size="sm" />
-            </div>
 
-            <div className="space-y-2 text-xs text-slate-600">
-              <p><strong>Manager:</strong> Pooja Deshmukh</p>
-              <p><strong>Phone:</strong> +91 20 6790 3344</p>
-              <p><strong>Address:</strong> Shop 12-14, East Avenue Road, Kalyani Nagar, Pune - 411006</p>
-              <p><strong>Active Staff:</strong> 7 Technicians & Sales Executives</p>
-            </div>
-          </Card>
+                <div className="space-y-1.5 text-xs text-slate-600">
+                  <p><strong>Manager:</strong> {b.manager || 'Assigned Manager'}</p>
+                  <p><strong>Phone:</strong> {b.phone || '+91 22 4589 1200'}</p>
+                  <p><strong>Address:</strong> {b.address || `${b.location}, Maharashtra`}</p>
+                  <p><strong>Active Staff:</strong> {b.staffCount || 5} Team Members</p>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       )}
 
@@ -249,7 +249,7 @@ export const SettingsPage: React.FC = () => {
               onClick={() => setIsAddUserModalOpen(true)}
               leftIcon={<Plus className="w-3.5 h-3.5" />}
             >
-              + Add User
+              Add User
             </Button>
           </div>
 

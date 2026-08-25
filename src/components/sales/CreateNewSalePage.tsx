@@ -293,7 +293,7 @@ export const CreateNewSalePage: React.FC = () => {
                   leftIcon={<UserPlus className="w-3.5 h-3.5 text-brand-600" />}
                   className="h-7 text-xs border-brand-200 text-brand-700 bg-blue-50/40 hover:bg-blue-50 font-semibold"
                 >
-                  + New Customer
+                  New Customer
                 </Button>
               </div>
 
